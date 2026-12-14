@@ -1,0 +1,4 @@
+username,group,role,shell
+appuser,devops,standard,/bin/bash
+sysops,ops,admin,/bin/bash
+deploybot,devops,standard,/bin/bash

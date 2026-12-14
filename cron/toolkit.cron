@@ -1,0 +1,16 @@
+# Linux Administration & Automation Toolkit Cron Schedule
+# Installed by cron/setup_cron.sh into /etc/cron.d/linux-admin-toolkit
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Daily backup at 02:00
+0 2 * * * root __TOOLKIT_ROOT__/scripts/backup_suite.sh --run >> /var/log/linux-admin-toolkit.log 2>&1
+
+# Daily log maintenance at 02:30
+30 2 * * * root __TOOLKIT_ROOT__/scripts/log_maintenance.sh >> /var/log/linux-admin-toolkit.log 2>&1
+
+# Weekly permission audit on Sundays at 03:00
+0 3 * * 0 root __TOOLKIT_ROOT__/scripts/permission_audit.sh --audit >> /var/log/linux-admin-toolkit.log 2>&1
+
+# Hourly system health check
+0 * * * * root __TOOLKIT_ROOT__/scripts/health_monitor.sh >> /var/log/linux-admin-toolkit.log 2>&1

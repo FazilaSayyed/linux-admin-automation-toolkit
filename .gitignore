@@ -1,0 +1,6 @@
+*.log
+*.tar.gz
+*.sha256
+backups/
+tmp/
+.DS_Store
